@@ -1,2 +1,1 @@
-redis:8.12.0-trixie
-redis:8.12.0
+postgres:18.7
