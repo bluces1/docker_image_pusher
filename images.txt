@@ -1,1 +1,1 @@
-eclipse-temurin:17.0.21.1_2-jre-ubi9-minimal
+eclipse-temurin:17-jdk-jammy
