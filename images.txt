@@ -1,1 +1,1 @@
-nginx:1.27-alpine
+t8y2/dbx:latest
