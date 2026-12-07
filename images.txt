@@ -1,1 +1,1 @@
-t8y2/dbx:latest
+ghcr.io/headlamp-k8s/headlamp:v0.46.0
