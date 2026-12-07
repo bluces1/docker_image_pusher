@@ -1,1 +1,2 @@
-ghcr.io/headlamp-k8s/headlamp:v0.46.0
+gitlab/gitlab-runner:alpine-v19.6.2
+gitlab/gitlab-runner-helper:x86_64-v19.6.2
