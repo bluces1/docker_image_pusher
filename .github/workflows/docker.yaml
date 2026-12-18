@@ -142,7 +142,9 @@ jobs:
             if [ -z "$platform" ]; then
               # 没写 --platform：整份搬运上游的多架构索引，amd64/arm64 都在同一个 tag 里
               echo "imagetools create $image -> $new_image"
-              docker buildx imagetools create --tag "$new_image" "$image"
+              docker buildx imagetools create --progress plain \
+                --platform linux/amd64 --platform linux/arm64 \
+                --tag "$new_image" "$image"
             else
               # 写了 --platform：保持原逻辑，只同步这一个架构（名称带架构前缀）
               echo "docker pull $line"
