@@ -1,1 +1,1 @@
-portainer/agent:2.21.5
+ghcr.io/headlamp-k8s/headlamp:v0.46.0
