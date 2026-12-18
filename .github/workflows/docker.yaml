@@ -108,7 +108,6 @@ jobs:
             fi
         
             echo "docker pull $line"
-            docker pull $line
             platform=$(echo "$line" | awk -F'--platform[ =]' '{if (NF>1) print $2}' | awk '{print $1}')
             echo "platform is $platform"
             # 如果存在架构信息 将架构信息拼到镜像名称前面
@@ -140,19 +139,19 @@ jobs:
             # 将@sha256:等字符删除
             image_name_tag="${image_name_tag%%@*}"
             new_image="$ALIYUN_REGISTRY/$ALIYUN_NAME_SPACE/$platform_prefix$name_space_prefix$image_name_tag"
-            echo "docker tag $image $new_image"
-            docker tag $image $new_image
-            echo "docker push $new_image"
-            docker push $new_image
-            echo "开始清理磁盘空间"
-            echo "=============================================================================="
-            df -hT
-            echo "=============================================================================="
-            docker rmi $image
-            docker rmi $new_image
-            echo "磁盘空间清理完毕"
-            echo "=============================================================================="
-            df -hT
-            echo "=============================================================================="     
+            if [ -z "$platform" ]; then
+              # 没写 --platform：整份搬运上游的多架构索引，amd64/arm64 都在同一个 tag 里
+              echo "imagetools create $image -> $new_image"
+              docker buildx imagetools create --tag "$new_image" "$image"
+            else
+              # 写了 --platform：保持原逻辑，只同步这一个架构（名称带架构前缀）
+              echo "docker pull $line"
+              docker pull $line
+              echo "docker tag $image $new_image"
+              docker tag $image $new_image
+              echo "docker push $new_image"
+              docker push $new_image
+              docker rmi "$image" "$new_image"
+            fi
             
         done < images.txt
